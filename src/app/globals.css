@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  body {
+    @apply bg-ink-900 text-slate-100 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection {
+    @apply bg-teal/40 text-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-teal to-teal-600 text-white shadow-glow hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-orange to-orange-600 text-white shadow-glow-orange hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn bg-white/5 text-slate-200 hover:bg-white/10 border border-white/10;
+  }
+  .card {
+    @apply rounded-2xl border border-white/10 bg-ink-850/70 backdrop-blur shadow-lg;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800/80 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal/50 focus:outline-none focus:ring-2 focus:ring-teal/30;
+  }
+  .chip {
+    @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors;
+  }
+  .chip-off {
+    @apply chip border-white/10 bg-white/5 text-slate-300 hover:border-white/20 hover:bg-white/10;
+  }
+  .chip-on {
+    @apply chip border-teal/40 bg-teal/15 text-teal-200;
+  }
+}
+
+/* Subtle animated aurora background used on the landing hero. */
+.aurora {
+  background:
+    radial-gradient(60% 60% at 15% 10%, rgba(15, 118, 110, 0.28), transparent 60%),
+    radial-gradient(50% 50% at 85% 20%, rgba(249, 115, 22, 0.22), transparent 55%),
+    radial-gradient(60% 70% at 60% 90%, rgba(56, 189, 248, 0.18), transparent 60%);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-white/10;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .card {
+    border-color: #ddd !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+}
